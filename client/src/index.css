@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-azulPortal: #2053a3;
+  --color-backgroundPortal: #d2dded;
+  --color-violetaElegante: #5c3067;
+  --color-azulGrisaceo: #84979d;
+  --color-marronRustico: #4b332c;
+  --color-naranjaFuego: #f86716;
+
+  --font-Inspiration: "Inspiration", "sans-serif";
+  --font-Inter: "Inter", "sans-serif";
+}
+
+html {
+  scroll-behavior: smooth;
+
+}
+
+.imgArticulos img {
+  margin: 1rem; /* Equivalente a Tailwind's p-4 */
+  border: 2px solid #e5e5e5; /* Estilo, grosor y color del borde */
+  border-radius: 10px; /* Bordes redondeados */
+}
+
+@font-face {
+  font-family: Inspiration;
+  font-style: regular;
+  font-weight: 200 700;
+  src: url("/fonts/Inspiration-Regular.ttf") format("ttf");
+}
+
+.cargar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  position: relative;
+  animation: rotate 1s linear infinite;
+}
+.cargar::before,
+.cargar::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  animation: prixClipFix 2s linear infinite;
+}
+.cargar::after {
+  inset: 8px;
+  transform: rotate3d(90, 90, 0, 180deg);
+  border-color: #0070c6;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes prixClipFix {
+  0% {
+    clip-path: polygon(50% 50%, 0 0, 0 0, 0 0, 0 0, 0 0);
+  }
+  50% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 0, 100% 0, 100% 0);
+  }
+  75%,
+  100% {
+    clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 100% 100%, 100% 100%);
+  }
+}
+
+.shimmer-loader {
+  background: linear-gradient(
+    to right,
+    #f5f5f5 0%,
+    #f0f0f0 20%,
+    #eaeaea 40%,
+    #f5f5f5 100%
+  );
+
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 8px;
+}
+
+.shimmer-programa {
+  background: linear-gradient(
+    to right,
+    rgba(60, 60, 60, 0.2) 0%,
+    rgba(80, 80, 80, 0.3) 20%,
+    rgba(100, 100, 100, 0.4) 40%,
+    rgba(60, 60, 60, 0.2) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

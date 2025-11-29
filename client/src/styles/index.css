@@ -1,0 +1,210 @@
+@font-face {
+  font-family: "inspiration";
+  src: url("../fonts/Inspiration-Regular.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: "inter";
+  src: url("../fonts/Inter_18pt-Regular.ttf");
+  font-display: swap;
+
+}
+
+
+
+
+.loader {
+  width: 100%;
+  height: 300px;
+  display: block;
+  margin: auto;
+  position: relative;
+  background: #FFF;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+.loader::after {
+  content: '';
+  width: calc(100% - 30px);
+  height: calc(100% - 15px);
+  top: 0px;
+  left: 15px;
+  border-radius: 8px;
+  position: absolute;
+  background-image: 
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5) 50%, transparent 100%), /* brillo */
+    linear-gradient(#DDD 150px, transparent 0),  /* ⬆️ primera línea */
+    linear-gradient(#DDD 30px, transparent 0),   /* ⬆️ segunda línea */
+    linear-gradient(#DDD 20px, transparent 0);   /* ⬆️ tercera línea */
+
+  background-repeat: no-repeat;
+background-size: 
+  325px 300px,    
+  100% 150px,     
+  100% 30px,      
+  100% 20px;
+
+background-position: 
+  -325px 0,        
+  center 0,        
+  center 155px,    
+  center 190px;    
+  box-sizing: border-box;
+  animation: animloader 1s linear infinite;
+}
+
+
+
+@keyframes animloader {
+  0% {
+    background-position: 
+      -325px 0,       /* brillo comienza fuera de vista a la izquierda */
+      center 0,       
+      center 155px,   
+      center 190px;
+  }
+
+  100% {
+    background-position: 
+      325px 0,        /* brillo cruza completamente hacia la derecha */
+      center 0,       
+      center 155px,   
+      center 190px;
+  }
+}
+
+
+
+
+.loader2 {
+  width: 360px;
+  height: 100px;
+  display: block;
+  position: relative;
+  background: #FFF;
+  border-radius: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.loader2::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 8px;
+
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  box-sizing: border-box;
+
+  background-image: 
+    /* Simula el brillo que se mueve */
+    linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5) 50%, transparent 80%),
+
+    /* Simula el bloque de imagen */
+    linear-gradient(#DDD 100px, transparent 0),
+
+    /* Simula líneas de texto */
+    linear-gradient(#DDD 20px, transparent 0),
+    linear-gradient(#DDD 20px, transparent 0);
+
+  background-repeat: no-repeat;
+  background-size: 75px 100px, 100px 100px, 240px 20px, 200px 20px;
+  background-position: -75px 0, 15px 0, 130px 15px, 130px 45px;
+
+  animation: animloader2 1.2s linear infinite;
+}
+
+@keyframes animloader2 {
+  0% {
+    background-position: -75px 0, 15px 0, 130px 15px, 130px 45px;
+  }
+  100% {
+    background-position: 375px 0, 15px 0, 130px 15px, 130px 45px;
+  }
+}
+
+.imagen {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 500px;
+  height: 320px;
+  animation: moverYRedimensionar 1.5s ease-in-out forwards;
+}
+
+@keyframes moverYRedimensionar {
+  0% {
+    top: 0px;
+    left: 0px;
+    width: 100px;
+    height: 100px;
+    opacity: 90%;
+  }
+  50% {
+    top: 0%;
+    left: -150px;
+    width: 150px;
+    height: 150px;
+  }
+  75% {
+    top: -200px;
+    left: -600px;
+    width: 500px;
+    height: 320px;
+    opacity: 0;
+  }
+  100% {
+    top: 0px;
+    left: -600px;
+    width: 500px;
+    height: 320px;
+    opacity: 0;
+  }
+}
+
+
+.fade-video {
+  opacity: 0;
+  transform: scale(0.98);
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+.loaderRedondo {
+  
+    width: 70px;
+    height: 70px;
+    border: 6px solid #FFF;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+    }
+
+    @keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+    } 
